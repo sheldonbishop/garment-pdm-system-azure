@@ -1,0 +1,55 @@
+# Architecture
+
+## High-Level Flow
+1. Simulated machines send telemetry every 5 seconds to Azure IoT Hub.
+2. Azure IoT Hub ingests and routes messages.
+3. Azure Stream Analytics reads from IoT Hub and computes 30-second and 5-minute rolling features.
+4. A real-time scoring service computes:
+   - latent health score
+   - anomaly score
+   - failure probability
+   - estimated RUL
+5. Results are stored in cloud storage / analytics tables.
+6. Power BI displays live machine health.
+7. Azure Monitor triggers alerts when thresholds are breached.
+
+## Components
+
+### 1. Device Layer
+Python simulator generates realistic telemetry for garment machines:
+- industrial sewing machines
+- cutting machines
+- pressing machines
+
+### 2. Ingestion Layer
+Azure IoT Hub acts as the secure cloud entry point for device telemetry.
+
+### 3. Stream Processing Layer
+Azure Stream Analytics computes rolling features such as:
+- avg_vibration
+- avg_temp
+- avg_current
+- avg_rpm
+- max_vibration
+- max_temp
+
+### 4. Scoring Layer
+The scoring service combines:
+- Kalman filter state estimation
+- ML-based failure probability
+- RUL estimation
+
+### 5. Storage Layer
+Store:
+- raw telemetry
+- aggregated features
+- scored outputs
+- alert events
+
+### 6. Visualization and Alerting
+Power BI shows operational dashboards.
+Azure Monitor sends notifications when:
+- health_score falls below threshold
+- anomaly_score exceeds threshold
+- failure_probability_24h exceeds threshold
+- telemetry stops arriving

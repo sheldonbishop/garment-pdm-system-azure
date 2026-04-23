@@ -1,0 +1,16 @@
+{
+  "timestamp": "datetime",
+  "machine_id": "string",
+  "line_id": "string",
+  "machine_type": "string",
+  "fabric_type": "string",
+  "operating_mode": "string",
+  "shift": "string",
+  "rpm": "bigint",
+  "current_amp": "float",
+  "motor_temp_c": "float",
+  "vibration_rms": "float",
+  "humidity_pct": "float",
+  "needle_count_per_min": "bigint",
+  "maintenance_flag": "bigint"
+}
